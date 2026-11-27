@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>5 吋 3D 空氣循環扇｜商品頁需求單</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#eef1f2; --surface:#ffffff; --ink:#1d2a30; --muted:#5f6f76; --line:#d5dde0;
+  --accent:#2f7d8c; --accent-soft:#dcecef; --danger:#b4473a; --ok:#2e7d4f;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-data:"Space Grotesk","Noto Sans TC",ui-monospace,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#141b1e; --surface:#1c2529; --ink:#e4ecee; --muted:#9aabb1; --line:#2f3c41;
+  --accent:#6fbccb; --accent-soft:#1f3a40; --danger:#e38375; --ok:#6cc495; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 120px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:8px;padding-block:8px 4px}
+.eyebrow{font-family:var(--f-data);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.25;margin:0;text-wrap:balance;font-weight:700}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+section{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px clamp(16px,4vw,28px);display:flex;flex-direction:column;gap:16px}
+section h2{margin:0;font-size:18px;display:flex;align-items:baseline;gap:10px}
+section h2 .n{font-family:var(--f-data);font-size:13px;color:var(--accent);font-weight:700}
+.hint{color:var(--muted);font-size:13px;margin:-8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+.lb{font-size:13px;font-weight:500;color:var(--ink)}
+.req{color:var(--danger);margin-left:2px}
+input[type=text],input[type=email],input[type=tel],input[type=date],textarea{
+  font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.err{color:var(--danger);font-size:12px}
+.invalid input,.invalid textarea{border-color:var(--danger)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--bg);cursor:pointer;user-select:none}
+.chip input:checked+span{background:var(--accent-soft);border-color:var(--accent);font-weight:500}
+.chip input:checked+span::before{content:"✓";color:var(--accent);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.sw{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);display:inline-block}
+.svc{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.svc label{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.svc input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--accent)}
+.svc b{font-weight:500}
+.svc small{display:block;color:var(--muted);font-size:13px}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.spec div{background:var(--surface);padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.spec .k{font-size:12px;color:var(--muted)}
+.spec .v{font-family:var(--f-data);font-size:20px;font-weight:700;line-height:1.2}
+.spec .d{font-size:13px;color:var(--muted)}
+.product{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:8px;background:var(--accent-soft)}
+.product .dot{width:36px;height:36px;border-radius:50%;flex:none;border:3px solid var(--surface)}
+.product p{margin:0;font-size:13px;color:var(--muted)}
+.product strong{display:block;color:var(--ink);font-size:15px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar-in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.status{font-size:13px;color:var(--muted);min-width:0;flex:1}
+.status.ok{color:var(--ok)} .status.bad{color:var(--danger)}
+.btns{display:flex;gap:8px}
+button{font:inherit;font-weight:500;border-radius:6px;padding:10px 18px;cursor:pointer;border:1px solid var(--accent)}
+button.primary{background:var(--accent);color:var(--surface)}
+button.ghost{background:transparent;color:var(--accent)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+#copyBox textarea{min-height:220px;font-size:13px}
+.done{text-align:center;padding-block:48px}
+.done h2{justify-content:center;font-size:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Product Page Brief</span>
+    <h1 id="hTitle"></h1>
+    <p class="lede" id="hIntro"></p>
+  </header>
+
+  <form id="brief" novalidate>
+    <div class="wrap">
+    <section>
+      <h2><span class="n">01</span>基本資料</h2>
+      <div class="grid">
+        <div class="field"><label class="lb" for="company">公司名稱<span class="req">*</span></label><input id="company" type="text" required autocomplete="organization"><span class="err"></span></div>
+        <div class="field"><label class="lb" for="taxId">公司統編<span class="req">*</span></label><input id="taxId" type="text" inputmode="numeric" maxlength="8" placeholder="8 碼數字"><span class="err"></span></div>
+        <div class="field full"><label class="lb" for="project">項目名稱<span class="req">*</span></label><input id="project" type="text"><span class="err"></span></div>
+        <div class="field"><label class="lb" for="contact">聯絡人<span class="req">*</span></label><input id="contact" type="text" autocomplete="name"><span class="err"></span></div>
+        <div class="field"><label class="lb" for="phone">聯絡電話<span class="req">*</span></label><input id="phone" type="tel" autocomplete="tel" placeholder="02-1234-5678 或 0912-345-678"><span class="err"></span></div>
+        <div class="field full"><label class="lb" for="email">聯絡 Email<span class="req">*</span></label><input id="email" type="email" autocomplete="email"><span class="err"></span></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="website">網站</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+    </section>
+
+    <section>
+      <h2><span class="n">02</span>本次商品</h2>
+      <div class="product"><span class="dot" id="pDot" aria-hidden="true"></span><div><strong id="pName"></strong><p id="pSummary"></p></div></div>
+      <div class="field" id="spWrap"><span class="lb">最想主打的賣點（建議選 3 個）</span><div class="chips" data-group="sellingPoints"></div></div>
+      <div class="field" id="scWrap"><span class="lb">主要使用情境</span><div class="chips" data-group="scenes"></div></div>
+      <div class="grid">
+        <div class="field"><label class="lb" for="audience">目標客群</label><input id="audience" type="text" placeholder="例：25–40 歲上班族、小家庭"></div>
+        <div class="field"><label class="lb" for="price">預計售價／定位</label><input id="price" type="text" placeholder="例：NT$1,290，中價位質感款"></div>
+        <div class="field full"><label class="lb" for="competitors">競品或參考商品頁連結</label><textarea id="competitors" placeholder="一行一個連結，可以補一句喜歡哪裡"></textarea></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n">03</span>上架平台</h2>
+      <div class="chips" data-group="platforms"></div>
+      <div class="field"><label class="lb" for="platformNote">其他平台／特殊規格說明</label><input id="platformNote" type="text" placeholder="例：官網為 Shopline、蝦皮需另做直式版"></div>
+    </section>
+
+    <section>
+      <h2><span class="n">04</span>風格與顏色</h2>
+      <div class="field"><span class="lb">喜歡的視覺風格（可複選）</span><div class="chips" data-group="styles"></div></div>
+      <div class="field"><span class="lb">顏色偏好（可複選）</span><div class="chips" data-group="colors"></div></div>
+      <div class="grid">
+        <div class="field"><label class="lb" for="brandColor">品牌色／指定色碼</label><input id="brandColor" type="text" placeholder="例：#2F7D8C，或附 CIS 檔"></div>
+        <div class="field"><label class="lb" for="avoidColor">不希望出現的顏色或元素</label><input id="avoidColor" type="text" placeholder="例：避免大紅、不要卡通人物"></div>
+        <div class="field full"><label class="lb" for="mood">用幾個詞形容你想要的感覺</label><input id="mood" type="text" placeholder="例：安靜、乾淨、夏天的午後"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n">05</span>服務項目</h2>
+      <p class="hint">請勾選這次需要的項目，預設為完整方案。</p>
+      <div class="svc" data-group="services"></div>
+      <div class="field" id="gifWrap">
+        <span class="lb">是否需要 GIF 動態圖？</span>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="gif" value="需要"><span>需要</span></label>
+          <label class="chip"><input type="radio" name="gif" value="不需要"><span>不需要</span></label>
+          <label class="chip"><input type="radio" name="gif" value="想先討論"><span>想先討論</span></label>
+        </div>
+      </div>
+      <div class="field" id="gifMore" hidden><label class="lb" for="gifNote">GIF 數量與想呈現的內容</label><input id="gifNote" type="text" placeholder="例：2 支，功能動態示範"></div>
+    </section>
+
+    <section>
+      <h2><span class="n">06</span>交付規格</h2>
+      <div class="spec" id="specs"></div>
+      <div class="field"><label class="lb" for="specNote">規格需調整或另有需求嗎？</label><input id="specNote" type="text" placeholder="例：momo 需 1000 px 寬版本、官網要手機版"></div>
+    </section>
+
+    <section>
+      <h2><span class="n">07</span>時程與其他</h2>
+      <div class="grid">
+        <div class="field"><label class="lb" for="sampleDate">樣品可寄達日期</label><input id="sampleDate" type="date"></div>
+        <div class="field"><label class="lb" for="launchDate">預計上架日期</label><input id="launchDate" type="date"></div>
+        <div class="field full"><label class="lb" for="notes">其他想補充的</label><textarea id="notes" placeholder="例：已有部分素材、包裝設計尚未定案、需配合檔期活動"></textarea></div>
+      </div>
+    </section>
+
+    <section id="copyBox" hidden>
+      <h2>複製填寫內容</h2>
+      <p class="hint">送出沒有成功，請按「複製內容」後，貼到 LINE 或 Email 回傳給我們。</p>
+      <textarea id="summary" readonly aria-label="填寫內容摘要"></textarea>
+    </section>
+    </div>
+  </form>
+
+  <section class="done" id="done" hidden>
+    <h2>已收到你的需求單</h2>
+    <p class="lede" style="margin:0 auto">謝謝！我們會在 2 個工作天內與你聯絡。若要補充內容，可以按下方按鈕修改後再送出一次。</p>
+    <div><button type="button" class="ghost" id="editAgain">修改內容</button></div>
+  </section>
+</div>
+
+<div class="bar" id="bar"><div class="bar-in">
+  <span class="status" id="status" role="status">填寫完成後按「送出需求單」</span>
+  <div class="btns">
+    <button type="button" class="ghost" id="copyBtn">複製內容</button>
+    <button type="button" class="primary" id="submitBtn">送出需求單</button>
+  </div>
+</div></div>
+
+<script>
+const BRIEF = {"id": "fan-2611", "title": "5 吋 3D 空氣循環扇｜商品頁需求單", "projectName": "5 吋 3D 空氣循環扇 商品頁", "product": {"name": "5 吋 3D 空氣循環扇・米色", "color": "#d9cbb4", "summary": "360° 立體擺頭／8 段風量 3 種模式／DC 馬達 ≤53 dB(A)／USB Type-C 供電／機身 17.4 × 17.6 cm"}, "sellingPoints": ["小巧省空間", "360° 立體擺頭", "左右自動擺頭", "8 段風量 3 種模式", "DC 馬達低噪音", "8 小時定時", "觸控面板＋遙控器", "遙控熄燈", "USB Type-C 供電", "可拆卸清潔", "機身提把"], "scenes": ["臥室床邊", "辦公桌", "客廳空氣循環", "租屋小套房", "搭配冷氣", "露營／戶外"], "services": [{"name": "商品攝影－白底圖", "desc": "去背白底，供平台主圖與規格區使用"}, {"name": "商品攝影－形象圖", "desc": "情境佈景拍攝，呈現使用氛圍"}, {"name": "平面修圖", "desc": "調色、瑕疵修整、合成"}, {"name": "文案設計發想與商品溝通策略", "desc": "賣點排序、標題文案、規格整理"}, {"name": "商品頁設計", "desc": "寬度 1920 px，交付 Adobe Illustrator 製作檔"}, {"name": "商品封面圖", "desc": "尺寸 1:1"}], "askGif": true, "specs": [{"k": "商品圖", "v": "4:3", "d": "2000 萬像素 JPG"}, {"k": "商品封面圖", "v": "1:1", "d": "各平台主圖使用"}, {"k": "商品頁", "v": "1920 px", "d": "寬度；交付 .ai 製作檔"}], "endpoint": "https://script.google.com/macros/s/AKfycbw9c1SH4IOkbxrbmGfNuXv-xwzqVY2A1z7MfiYAjmOGQAGPNnk2FM4iB0OdRJB9cz0_fg/exec"};
+(function(){
+  const $ = s => document.querySelector(s);
+  const status = $('#status');
+  const COMMON = {
+    platforms: ['momo','PChome','蝦皮','自有官網','Yahoo 購物','其他'],
+    styles: ['日系','無印極簡','北歐居家','韓系清新','科技感','質感高端','活潑繽紛','自然療癒'],
+    colors: [['米白奶茶','#e8dcc8'],['原木大地','#a9825a'],['淺灰霧面','#c9cdcf'],['清涼藍綠','#7fb7bf'],['莫蘭迪綠','#9fae97'],['黑白對比','#222222'],['交給設計師','']]
+  };
+
+  // ---------- render from config ----------
+  document.title = BRIEF.title || '商品頁需求單';
+  $('#hTitle').textContent = BRIEF.title || '商品頁製作需求單';
+  $('#hIntro').textContent = BRIEF.intro || '請花 10 分鐘填寫，讓我們了解這次商品頁的方向與期待。標 * 為必填，不確定的可以留白，開會時再一起討論。';
+  $('#project').value = BRIEF.projectName || '';
+  const p = BRIEF.product || {};
+  $('#pName').textContent = p.name || '';
+  $('#pSummary').textContent = p.summary || '';
+  $('#pDot').style.background = p.color || 'var(--line)';
+
+  function chip(group, value, type, swatch){
+    const l = document.createElement('label'); l.className = 'chip';
+    const i = document.createElement('input'); i.type = type || 'checkbox'; i.value = value;
+    const s = document.createElement('span');
+    if(swatch){ const w = document.createElement('i'); w.className='sw'; w.style.background = swatch; s.appendChild(w); }
+    s.appendChild(document.createTextNode(value));
+    l.append(i, s); document.querySelector('[data-group="'+group+'"]').appendChild(l);
+  }
+  (BRIEF.sellingPoints||[]).forEach(v => chip('sellingPoints', v));
+  (BRIEF.scenes||[]).forEach(v => chip('scenes', v));
+  $('#spWrap').hidden = !(BRIEF.sellingPoints||[]).length;
+  $('#scWrap').hidden = !(BRIEF.scenes||[]).length;
+  (BRIEF.platforms||COMMON.platforms).forEach(v => chip('platforms', v));
+  (BRIEF.styles||COMMON.styles).forEach(v => chip('styles', v));
+  COMMON.colors.forEach(([v,c]) => chip('colors', v, 'checkbox', c));
+  (BRIEF.services||[]).forEach(s => {
+    const l = document.createElement('label');
+    const i = document.createElement('input'); i.type='checkbox'; i.value = s.name; i.checked = s.checked !== false;
+    const sp = document.createElement('span'); const b = document.createElement('b'); b.textContent = s.name;
+    sp.appendChild(b);
+    if(s.desc){ const sm = document.createElement('small'); sm.textContent = s.desc; sp.appendChild(sm); }
+    l.append(i, sp); $('[data-group="services"]').appendChild(l);
+  });
+  $('#gifWrap').hidden = BRIEF.askGif === false;
+  (BRIEF.specs||[]).forEach(s => {
+    const d = document.createElement('div');
+    [['k',s.k],['v',s.v],['d',s.d]].forEach(([c,t]) => { if(!t) return; const e = document.createElement('span'); e.className=c; e.textContent=t; d.appendChild(e); });
+    $('#specs').appendChild(d);
+  });
+
+  // ---------- data ----------
+  const TEXT = ['company','taxId','project','contact','phone','email','audience','price','competitors','platformNote','brandColor','avoidColor','mood','gifNote','specNote','sampleDate','launchDate','notes'];
+  const GROUPS = ['sellingPoints','scenes','platforms','styles','colors','services'];
+  const LABELS = {company:'公司名稱',taxId:'公司統編',project:'項目名稱',contact:'聯絡人',phone:'聯絡電話',email:'聯絡 Email',
+    sellingPoints:'主打賣點',scenes:'使用情境',audience:'目標客群',price:'售價／定位',competitors:'參考連結',
+    platforms:'上架平台',platformNote:'平台說明',styles:'視覺風格',colors:'顏色偏好',brandColor:'品牌色',avoidColor:'避免的顏色／元素',mood:'感覺關鍵字',
+    services:'服務項目',gif:'GIF',gifNote:'GIF 說明',specNote:'規格調整',sampleDate:'樣品寄達',launchDate:'預計上架',notes:'其他補充'};
+  const ORDER = ['company','taxId','project','contact','phone','email','sellingPoints','scenes','audience','price','competitors','platforms','platformNote','styles','colors','brandColor','avoidColor','mood','services','gif','gifNote','specNote','sampleDate','launchDate','notes'];
+
+  function collect(){
+    const d = {};
+    TEXT.forEach(k => d[k] = ($('#'+k).value||'').trim());
+    GROUPS.forEach(g => d[g] = [...document.querySelectorAll('[data-group="'+g+'"] input:checked')].map(i=>i.value));
+    const g = document.querySelector('input[name=gif]:checked'); d.gif = g ? g.value : '';
+    return d;
+  }
+  function apply(d){
+    TEXT.forEach(k => { if(typeof d[k]==='string') $('#'+k).value = d[k]; });
+    GROUPS.forEach(g => { if(Array.isArray(d[g])) document.querySelectorAll('[data-group="'+g+'"] input').forEach(i => i.checked = d[g].includes(i.value)); });
+    document.querySelectorAll('input[name=gif]').forEach(i => i.checked = i.value===d.gif);
+    syncGif();
+  }
+  function toText(d){
+    const head = '【需求單】' + (BRIEF.title||'') + '（' + (BRIEF.id||'') + '）\n';
+    return head + ORDER.map(k => { const v = Array.isArray(d[k]) ? d[k].join('、') : d[k]; return v ? '【'+LABELS[k]+'】'+v : null; }).filter(Boolean).join('\n');
+  }
+  function syncGif(){ const g = document.querySelector('input[name=gif]:checked'); $('#gifMore').hidden = !(g && g.value!=='不需要'); }
+  document.querySelectorAll('input[name=gif]').forEach(i => i.addEventListener('change', syncGif));
+
+  function validate(){
+    let first = null;
+    const rules = {
+      company: v => v ? '' : '請填公司名稱',
+      taxId: v => /^\d{8}$/.test(v) ? '' : '統編為 8 碼數字',
+      project: v => v ? '' : '請填項目名稱',
+      contact: v => v ? '' : '請填聯絡人',
+      phone: v => /^[\d\-\s()#+]{8,}$/.test(v) ? '' : '請填可聯絡的電話',
+      email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Email 格式不正確'
+    };
+    Object.keys(rules).forEach(k => {
+      const el = $('#'+k), f = el.closest('.field'), msg = rules[k](el.value.trim());
+      f.classList.toggle('invalid', !!msg); f.querySelector('.err').textContent = msg;
+      if(msg && !first) first = el;
+    });
+    if(first){ first.focus(); setStatus('還有必填欄位沒完成', 'bad'); return false; }
+    return true;
+  }
+  function setStatus(t, cls){ status.textContent = t; status.className = 'status' + (cls ? ' '+cls : ''); }
+
+  // draft in this browser
+  const KEY = 'brief-draft-' + (BRIEF.id||'x');
+  try { const s = localStorage.getItem(KEY); if(s) apply(JSON.parse(s)); } catch(e){}
+  let t; const save = () => { clearTimeout(t); t = setTimeout(() => { try{ localStorage.setItem(KEY, JSON.stringify(collect())); }catch(e){} }, 400); };
+  $('#brief').addEventListener('input', save); $('#brief').addEventListener('change', save);
+  $('#brief').addEventListener('submit', e => e.preventDefault());
+
+  async function copyNow(){
+    const txt = toText(collect()); $('#summary').value = txt;
+    try { await navigator.clipboard.writeText(txt); setStatus('已複製，貼到 LINE 或 Email 回傳即可', 'ok'); }
+    catch(e){ $('#copyBox').hidden = false; const ta = $('#summary'); ta.focus(); ta.select(); setStatus('請手動複製下方已選取的文字'); }
+  }
+  $('#copyBtn').addEventListener('click', () => { if(validate()) copyNow(); });
+
+  $('#submitBtn').addEventListener('click', async () => {
+    if(!validate()) return;
+    const btn = $('#submitBtn'); btn.disabled = true; setStatus('送出中…');
+    const d = collect();
+    const payload = { briefId: BRIEF.id||'', briefTitle: BRIEF.title||'', website: $('#website').value, data: d,
+      labels: LABELS, order: ORDER, text: toText(d) };
+    try {
+      if(!BRIEF.endpoint) throw new Error('no endpoint');
+      const res = await fetch(BRIEF.endpoint, { method:'POST', body: JSON.stringify(payload) });
+      const j = await res.json();
+      if(!j.ok) throw new Error(j.error||'failed');
+      $('#brief').hidden = true; $('#bar').hidden = true; $('#done').hidden = false;
+      window.scrollTo(0,0);
+    } catch(e){
+      $('#summary').value = toText(d); $('#copyBox').hidden = false;
+      setStatus('送出沒有成功，請按「複製內容」回傳給我們', 'bad');
+    } finally { btn.disabled = false; }
+  });
+  $('#editAgain').addEventListener('click', () => {
+    $('#brief').hidden = false; $('#bar').hidden = false; $('#done').hidden = true;
+    setStatus('修改完再按一次「送出需求單」，會另存成新的一份');
+  });
+})();
+</script>
+</body>
+</html>
